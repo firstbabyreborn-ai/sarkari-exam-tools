@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Sarkari Exam Calculators — Age Limit, Negative Marking &amp; Board Percentage (Offline)</title>
+  <meta name="description" content="100% browser-side calculators for Indian Government Exam students: Sarkari Age Limit & OBC/SC/ST Relaxation Calculator, SSC/RRB/UPSC Negative Marking Score Calculator, and 10th/12th Board Percentage & CGPA Converter." />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.5}
+    .wrap{max-width:960px;margin:0 auto;padding:18px 14px 48px}
+    header{background:#0f2557;color:#fff;padding:22px 18px;border-radius:14px;border-bottom:4px solid #dc2626;text-align:center}
+    header h1{font-size:23px}
+    header p{margin-top:6px;color:#dbeafe;font-size:13.5px}
+    .grid{display:grid;gap:16px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(285px,1fr))}
+    .card{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+    .card h2{font-size:16px;color:#0f2557;margin-bottom:10px;border-bottom:2px solid #e2e8f0;padding-bottom:6px}
+    label{display:block;font-size:12px;font-weight:700;color:#334155;margin:8px 0 3px}
+    input,select{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}
+    button{margin-top:12px;width:100%;padding:9px;border:0;border-radius:8px;background:#b91c1c;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+    button:hover{background:#991b1b}
+    .out{margin-top:10px;padding:10px;border-radius:8px;background:#f0fdf4;border:1px solid #86efac;font-size:13px;font-weight:700;color:#14532d;min-height:42px}
+    .net{margin-top:20px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px}
+    .net h2{font-size:15px;color:#0f2557;margin-bottom:8px}
+    .links{display:flex;flex-wrap:wrap;gap:8px}
+    .links a{display:inline-block;padding:6px 11px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#1d4ed8;text-decoration:none;font-size:12.5px;font-weight:700}
+    .links a:hover{background:#eff6ff;border-color:#1d4ed8}
+    footer{margin-top:22px;text-align:center;font-size:12.5px;color:#475569}
+    footer a{color:#b91c1c;font-weight:800;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Free Sarkari Exam Student Calculators (100% Offline)</h1>
+      <p>Instant browser-side tools for SSC, UPSC, Railway RRB, Banking, Police &amp; 10th/12th Board Exam candidates — zero login, zero upload.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Sarkari Age Limit Calculator</h2>
+        <label>Date of Birth</label>
+        <input id="dob" type="date" value="2001-07-15" />
+        <label>Cutoff Date (As On)</label>
+        <input id="asOn" type="date" value="2027-01-01" />
+        <label>Category Relaxation</label>
+        <select id="cat">
+          <option value="0">General / EWS (0 yrs)</option>
+          <option value="3">OBC-NCL (+3 yrs)</option>
+          <option value="5">SC / ST (+5 yrs)</option>
+          <option value="10">PwBD (+10 yrs)</option>
+        </select>
+        <button type="button" onclick="calcAge()">Calculate Exact Age</button>
+        <div id="ageOut" class="out">Tap Calculate to see exact Years, Months &amp; Days.</div>
+      </section>
+
+      <section class="card">
+        <h2>2. Negative Marking Score Calculator</h2>
+        <label>Exam Marking Pattern</label>
+        <select id="scheme">
+          <option value="2,0.5">SSC CGL / CHSL / GD (+2 / -0.5)</option>
+          <option value="1,0.3333">Railway RRB NTPC / Group D (+1 / -1/3)</option>
+          <option value="2,0.6667">UPSC Prelims GS (+2 / -0.66)</option>
+          <option value="1,0.25">IBPS / SBI Banking (+1 / -0.25)</option>
+          <option value="1,0">CTET / UPTET (+1 / No Negative)</option>
+        </select>
+        <label>Correct Answers</label>
+        <input id="rightQ" type="number" min="0" value="72" />
+        <label>Wrong Answers</label>
+        <input id="wrongQ" type="number" min="0" value="14" />
+        <button type="button" onclick="calcMarks()">Calculate Raw Score</button>
+        <div id="marksOut" class="out">Enter correct &amp; wrong answers above.</div>
+      </section>
+
+      <section class="card">
+        <h2>3. Board Percentage &amp; CGPA Calculator</h2>
+        <label>Marks Obtained</label>
+        <input id="obt" type="number" min="0" value="438" />
+        <label>Total Maximum Marks</label>
+        <input id="maxM" type="number" min="1" value="500" />
+        <label>OR Convert CBSE CGPA (0–10)</label>
+        <input id="cgpa" type="number" step="0.1" min="0" max="10" placeholder="e.g. 8.6 (optional)" />
+        <button type="button" onclick="calcBoard()">Calculate Percentage</button>
+        <div id="boardOut" class="out">Works for UP Board, Bihar Board, CBSE, MP &amp; RBSE.</div>
+      </section>
+    </div>
+
+    <section class="net">
+      <h2>More Free Student Utilities &amp; Live Alerts (Sarkari Alarm Network)</h2>
+      <div class="links">
+        <a href="https://www.sarkarialarm.com/" target="_blank" rel="noopener">Latest Sarkari Jobs &amp; Results</a>
+        <a href="https://www.sarkarialarm.com/tools/photo-resizer" target="_blank" rel="noopener">Photo &amp; Sign Resizer (20–50 KB)</a>
+        <a href="https://www.sarkarialarm.com/tools/result-finder" target="_blank" rel="noopener">2,000-Page Result PDF Finder</a>
+        <a href="https://www.sarkarialarm.com/tools/document-kit" target="_blank" rel="noopener">PDF Compressor &amp; Aadhaar Masker</a>
+        <a href="https://www.sarkarialarm.com/mock-test" target="_blank" rel="noopener">Free Bilingual CBT Mock Tests</a>
+        <a href="https://www.sarkarialarm.com/exam-calendar" target="_blank" rel="noopener">Exam Calendar 2026–27</a>
+        <a href="https://www.sarkarialarm.com/otr-registration" target="_blank" rel="noopener">All-India OTR Portals</a>
+        <a href="https://www.sarkarialarm.com/board-results" target="_blank" rel="noopener">10th/12th Board Results 2027</a>
+        <a href="https://firstbabyreborn-ai.github.io/indian-govt-exams-live-tracker/" target="_blank" rel="noopener">Live Govt Jobs Tracker</a>
+      </div>
+    </section>
+
+    <footer>
+      Open-source student utility project by <a href="https://www.sarkarialarm.com/" target="_blank" rel="noopener">Sarkari Alarm</a> ·
+      <a href="https://www.sarkarialarm.com/widgets" target="_blank" rel="noopener">Free Embeddable Jobs Widget</a>
+    </footer>
+  </div>
+
+  <script>
+    function calcAge(){
+      var d1=new Date(document.getElementById("dob").value+"T00:00:00");
+      var d2=new Date(document.getElementById("asOn").value+"T00:00:00");
+      var relax=Number(document.getElementById("cat").value)||0;
+      if(isNaN(d1)||isNaN(d2)||d2<d1){document.getElementById("ageOut").textContent="Enter valid dates.";return;}
+      var y=d2.getFullYear()-d1.getFullYear(),m=d2.getMonth()-d1.getMonth(),d=d2.getDate()-d1.getDate();
+      if(d<0){m--;d+=new Date(d2.getFullYear(),d2.getMonth(),0).getDate();}
+      if(m<0){y--;m+=12;}
+      var eff=Math.max(0,y-relax);
+      document.getElementById("ageOut").textContent=y+" yrs, "+m+" mos, "+d+" days (Effective age with relaxation: "+eff+" yrs)";
+    }
+    function calcMarks(){
+      var sp=document.getElementById("scheme").value.split(",").map(Number);
+      var r=Number(document.getElementById("rightQ").value)||0;
+      var w=Number(document.getElementById("wrongQ").value)||0;
+      var pos=r*sp[0],neg=w*sp[1],net=pos-neg;
+      var acc=(r+w)>0?((r/(r+w))*100).toFixed(1):"0.0";
+      document.getElementById("marksOut").textContent="Net Score: "+net.toFixed(2)+" (+"+pos.toFixed(2)+" / -"+neg.toFixed(2)+") · Accuracy: "+acc+"%";
+    }
+    function calcBoard(){
+      var cg=Number(document.getElementById("cgpa").value);
+      if(cg>0 && cg<=10){
+        document.getElementById("boardOut").textContent="CGPA "+cg+" ≈ "+(cg*9.5).toFixed(2)+"% (CBSE Standard 9.5×)";
+        return;
+      }
+      var o=Number(document.getElementById("obt").value)||0;
+      var mx=Number(document.getElementById("maxM").value)||500;
+      var pct=((o/mx)*100).toFixed(2);
+      var div=pct>=60?"First Division":pct>=45?"Second Division":pct>=33?"Third Division":"Needs Compartment";
+      document.getElementById("boardOut").textContent=pct+"% — "+div+" ("+o+" / "+mx+")";
+    }
+  </script>
+</body>
+</html>
